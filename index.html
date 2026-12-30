@@ -22,100 +22,99 @@
 <main>
   <section id="stations">
     <div class="decide">
-      <div class="row top"><select id="dest" aria-label="Where are you going?"></select>
-        <button id="refresh" class="round" aria-label="Load prices again"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.300 5.700M20 4v7h-7"/></svg></button></div>
+      <div class="row top"><select id="dest" data-l="where"></select>
+        <button id="refresh" class="round" data-l="reload"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.300 5.700M20 4v7h-7"/></svg></button></div>
       <div id="answer" aria-live="polite"></div>
       <div id="acts"></div>
     </div>
   </section>
 
   <section id="compare" hidden>
-    <header class="band"><button id="back" class="ghost">‹ Back</button><h1 id="cmpTitle"></h1><p id="cmpSub"></p></header>
+    <header class="band"><div class="row"><button id="back" class="ghost">‹ <span data-t="back"></span></button></div><h1 id="cmpTitle"></h1><p id="cmpSub"></p></header>
     <div class="pad">
-      <div id="road"></div><div id="even"></div><ol id="list"></ol>
-      <h2>Adjust</h2>
-      <div class="field"><label for="litres">Litres to fill <output id="litresOut"></output></label><input id="litres" type="range" min="5" max="60" step="1"></div>
-      <div class="two">
-        <div class="field"><label for="rad" id="radLabel">Within</label><select id="rad"><option value="5">5 km</option><option value="10">10 km</option><option value="15">15 km</option></select></div>
-        <div class="field"><label for="brand">Brand</label><select id="brand"></select></div>
-      </div>
+      <div class="field slim"><label for="litres"><span data-t="litresFill"></span> <output id="litresOut"></output></label><input id="litres" type="range" min="5" max="60" step="1"></div>
+      <div id="chips" class="chips"></div>
+      <div id="cmpBody"></div>
+      <div class="field"><label for="rad" id="radLabel"></label><select id="rad"><option value="5">5 km</option><option value="10">10 km</option><option value="15">15 km</option></select></div>
       <p class="small" id="basis"></p>
-      <p class="small">Prices: <a href="https://creativecommons.tankerkoenig.de" target="_blank" rel="noopener">Tankerkönig</a>, CC BY 4.0, data from MTS-K. The price at the pump is what counts.</p>
+      <p class="small" id="source"></p>
     </div>
   </section>
 
   <section id="log" hidden>
     <header class="band">
-      <div class="row"><h1>Fuel log</h1><select class="carpick" aria-label="Car"></select></div>
+      <div class="row"><h1 data-t="log"></h1><select class="carpick" data-l="car"></select></div>
       <div id="logTop"></div>
-      <button id="addLog" class="cta">I refuelled</button>
+      <button id="addLog" class="cta" data-t="refuelled"></button>
     </header>
     <div class="pad"><div id="notice"></div><div id="entries"></div></div>
   </section>
 
   <section id="stats" hidden>
-    <header class="band"><div class="row"><h1>Stats</h1><select class="carpick" aria-label="Car"></select></div><div id="figures"></div></header>
+    <header class="band"><div class="row"><h1 data-t="nav_stats"></h1><select class="carpick" data-l="car"></select></div><div id="figures"></div></header>
     <div class="pad" id="charts"></div>
   </section>
 
   <section id="settings" hidden>
-    <header class="band"><h1>Settings</h1></header>
+    <header class="band"><h1 data-t="settings"></h1></header>
     <div class="pad">
-      <h2>Your data</h2>
+      <h2 data-t="language"></h2>
+      <div class="field"><select id="lang" data-l="language"><option value="" data-t="auto"></option><option value="de">Deutsch</option><option value="en">English</option><option value="tr">Türkçe</option></select></div>
+      <h2 data-t="yourData"></h2>
       <p id="dataInfo"></p>
-      <label class="btn" for="file">Import a file</label><input id="file" type="file" class="vh">
-      <p class="small">Reads a mehr-tanken backup (.mtbkp), a CSV file or a FuelOptimizer backup. Importing the same file twice adds nothing twice.</p>
-      <button id="backup" class="btn">Save a backup</button>
-      <button id="csv" class="btn plain">Export as CSV</button>
-      <p class="small">Your records exist only on this phone. If you delete the app, they go with it, so keep a backup in iCloud Drive.</p>
-      <h2>Live prices</h2>
-      <div class="field"><label for="key">Tankerkönig API key</label><input id="key" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="00000000-0000-…"></div>
-      <p class="small">Stays on this phone and is left out of backups. When you load prices, Tankerkönig receives this key and your location rounded to about 100 m.</p>
-      <div class="field"><label for="fuel">Fuel</label><select id="fuel"><option value="diesel">Diesel</option><option value="e5">Super E5</option><option value="e10">Super E10</option></select></div>
-      <h2>Places</h2>
+      <label class="btn" for="file" data-t="importFile"></label><input id="file" type="file" class="vh">
+      <p class="small" data-t="importHelp"></p>
+      <button id="backup" class="btn" data-t="saveBackup"></button>
+      <button id="csv" class="btn plain" data-t="csv"></button>
+      <p class="small" data-t="dataHelp"></p>
+      <h2 data-t="livePrices"></h2>
+      <div class="field"><label for="key" data-t="key"></label><input id="key" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="00000000-0000-…"></div>
+      <p class="small" data-t="keyHelp"></p>
+      <div class="field"><label for="fuel" data-t="fuel"></label><select id="fuel"><option value="diesel">Diesel</option><option value="e5">Super E5</option><option value="e10">Super E10</option></select></div>
+      <h2 data-t="places"></h2>
       <div id="places"></div>
-      <button id="addPlace" class="btn plain">Add a place</button>
-      <p class="small">Choose one as your destination and the app counts only the detour. Places stay on this phone.</p>
-      <h2>Car</h2>
-      <div class="field"><label for="carName">Name</label><input id="carName" autocomplete="off"></div>
-      <div class="field"><label for="cons">Consumption in L/100 km</label><input id="cons" inputmode="decimal" autocomplete="off"></div>
+      <button id="addPlace" class="btn plain" data-t="addPlace"></button>
+      <p class="small" data-t="placesHelp"></p>
+      <h2 data-t="car"></h2>
+      <div class="field"><label for="carName" data-t="name"></label><input id="carName" autocomplete="off"></div>
+      <div class="field"><label for="cons" data-t="cons"></label><input id="cons" inputmode="decimal" autocomplete="off"></div>
       <p class="small" id="consInfo"></p>
-      <div class="field"><label for="rf">Road distance ÷ straight line</label><input id="rf" inputmode="decimal" autocomplete="off"></div>
-      <p class="small">The price service gives straight-line distances. 1.3 is an estimate; use a higher value if a river or motorway is in the way.</p>
-      <div class="field"><label for="minSave">A detour must save at least, in €</label><input id="minSave" inputmode="decimal" autocomplete="off"></div>
-      <h2>Delete</h2>
-      <button id="wipe" class="btn danger">Delete everything on this phone</button>
+      <div class="field"><label for="rf" data-t="rf"></label><input id="rf" inputmode="decimal" autocomplete="off"></div>
+      <p class="small" data-t="rfHelp"></p>
+      <div class="field"><label for="minSave" data-t="minSave"></label><input id="minSave" inputmode="decimal" autocomplete="off"></div>
+      <h2 data-t="del"></h2>
+      <button id="wipe" class="btn danger" data-t="wipe"></button>
       <p class="small" id="version"></p>
     </div>
   </section>
 </main>
 
-<nav aria-label="Main">
-  <button data-tab="stations"><svg viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M7 7h4v4H7zM14 12h2a2 2 0 0 1 2 2v3a1.5 1.5 0 0 0 3 0V9l-3-3"/></svg>Refuel</button>
-  <button data-tab="log"><svg viewBox="0 0 24 24"><path d="M5 4h14v17H5zM9 9h6M9 13h6M9 17h3"/></svg>Log</button>
-  <button data-tab="stats"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 15l4-5 4 3 6-8"/></svg>Stats</button>
-  <button data-tab="settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Settings</button>
+<nav data-l="main">
+  <button data-tab="stations"><svg viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M7 7h4v4H7zM14 12h2a2 2 0 0 1 2 2v3a1.5 1.5 0 0 0 3 0V9l-3-3"/></svg><span data-t="nav_stations"></span></button>
+  <button data-tab="log"><svg viewBox="0 0 24 24"><path d="M5 4h14v17H5zM9 9h6M9 13h6M9 17h3"/></svg><span data-t="nav_log"></span></button>
+  <button data-tab="stats"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 15l4-5 4 3 6-8"/></svg><span data-t="nav_stats"></span></button>
+  <button data-tab="settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span data-t="nav_settings"></span></button>
 </nav>
 
 <dialog id="sheet">
   <form id="form" method="dialog" novalidate>
-    <div class="row"><h2>Edit fill-up</h2><button type="button" id="close" class="ghost dark">Cancel</button></div>
-    <div class="field"><label for="fStation">Station</label><input id="fStation" autocomplete="off"></div>
+    <div class="row"><h2 data-t="edit"></h2><button type="button" id="close" class="ghost dark" data-t="cancel"></button></div>
+    <div class="field"><label for="fStation" data-t="station"></label><input id="fStation" autocomplete="off"></div>
     <div class="two">
-      <div class="field"><label for="fLitres">Litres</label><input id="fLitres" inputmode="decimal" autocomplete="off"></div>
-      <div class="field"><label for="fTotal">Total in €</label><input id="fTotal" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="fLitres" data-t="litres"></label><input id="fLitres" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="fTotal" data-t="totalEur"></label><input id="fTotal" inputmode="decimal" autocomplete="off"></div>
     </div>
-    <div class="field"><label for="fOdo">Odometer in km</label><input id="fOdo" inputmode="numeric" autocomplete="off"></div>
-    <div class="field"><label for="fDate">Date and time</label><input id="fDate" type="datetime-local"></div>
-    <label class="check"><input type="checkbox" id="fFull"><span>Filled to full</span></label>
-    <label class="check"><input type="checkbox" id="fGap"><span>A fill-up before this one is missing. Leave this stretch out of the average.</span></label>
+    <div class="field"><label for="fOdo" data-t="odoKm"></label><input id="fOdo" inputmode="numeric" autocomplete="off"></div>
+    <div class="field"><label for="fDate" data-t="date"></label><input id="fDate" type="datetime-local"></div>
+    <label class="check"><input type="checkbox" id="fFull"><span data-t="full"></span></label>
+    <label class="check"><input type="checkbox" id="fGap"><span data-t="gap"></span></label>
     <p id="hint" aria-live="polite"></p>
-    <button id="save" class="cta">Save</button>
-    <button type="button" id="del" class="btn danger">Delete this entry</button>
+    <button id="save" class="cta" data-t="save"></button>
+    <button type="button" id="del" class="btn danger" data-t="delEntry"></button>
   </form>
 </dialog>
 <dialog id="flow" aria-labelledby="q">
-  <div class="row top"><span id="step"></span><button id="flowClose" class="txt">Cancel</button></div>
+  <div class="row top"><span id="step"></span><button id="flowClose" class="txt"></button></div>
   <div class="prog"><i></i><i></i><i></i></div>
   <h1 id="q"></h1>
   <div id="flowBody"></div>
@@ -123,15 +122,17 @@
   <button id="next" class="cta"></button>
 </dialog>
 <dialog id="place"><form id="placeForm" method="dialog" novalidate>
-  <div class="row"><h2>Add a place</h2><button type="button" id="placeClose" class="ghost dark">Cancel</button></div>
-  <div class="field"><label for="pName">Name</label><input id="pName" autocomplete="off" placeholder="Work"></div>
-  <button type="button" id="pHere" class="btn plain">Use where I am now</button>
-  <div class="field"><label for="pLink">Or paste coordinates or a map link</label><input id="pLink" autocomplete="off" placeholder="49.0094, 8.4037"></div>
+  <div class="row"><h2 data-t="addPlace"></h2><button type="button" id="placeClose" class="ghost dark" data-t="cancel"></button></div>
+  <div class="field"><label for="pName" data-t="name"></label><input id="pName" autocomplete="off" data-p="pName"></div>
+  <button type="button" id="pHere" class="btn plain" data-t="pHere"></button>
+  <div class="field"><label for="pLink" data-t="pLink"></label><input id="pLink" autocomplete="off" placeholder="49.0094, 8.4037"></div>
   <p id="pHint" aria-live="polite"></p>
-  <button class="cta">Save place</button>
+  <button class="cta" data-t="savePlace"></button>
 </form></dialog>
-<dialog id="ask"><p id="askText"></p><div class="two"><button id="askNo" class="btn plain">Cancel</button><button id="askYes" class="btn danger"></button></div></dialog>
+<dialog id="station"><div id="stBody"></div></dialog>
+<dialog id="ask"><p id="askText"></p><div class="two"><button id="askNo" class="btn plain" data-t="cancel"></button><button id="askYes" class="btn danger"></button></div></dialog>
 <div id="toast" role="status" hidden></div>
+<script src="i18n.js"></script>
 <script src="core.js"></script>
 <script src="app.js"></script>
 </body>

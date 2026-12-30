@@ -61,8 +61,8 @@ const Core = (() => {
     const lowest = min(list, s => s.price * 1e6 + s.cost);
     return { list, easy, best, pick, lowest, direct, worth: pick !== easy, saves: easy.cost - pick.cost };
   }
-  /* highest price at which a station dist km away still matches a given total cost */
-  const breakEven = (cost, dist, o) => cost / (o.litres + dist * o.roadFactor * 2 * o.consumption / 100);
+  /* highest price at which a station x km away (or with x km of detour) still matches a given total cost */
+  const breakEven = (cost, x, o) => cost / (o.litres + x * (o.dest ? 1 : o.roadFactor * 2) * o.consumption / 100);
 
   /* a place from coordinates or a long Apple/Google/OpenStreetMap link */
   function readPlace(text) {
@@ -150,7 +150,7 @@ const Core = (() => {
   function readMtbkp(text) {                 // base64 written back to front
     const r = [...text.trim()].reverse().join('');
     const d = JSON.parse(utf8(atob(r.replace(/=+$/, ''))));
-    if (!Array.isArray(d.cars)) throw new Error('No cars found in this backup.');
+    if (!Array.isArray(d.cars)) throw new Error('e_cars');
     const cars = [], fills = [];
     let dropped = 0;
     for (const c of d.cars) {
@@ -199,7 +199,7 @@ const Core = (() => {
     const head = csvRow(lines[0], sep).map(h => h.toLowerCase()), at = {};
     for (const k in COLS) { const i = head.findIndex(h => COLS[k].test(h)); if (i > -1) at[k] = i; }
     for (const k of ['date', 'odo', 'litres', 'total'])
-      if (!(k in at)) throw new Error('The file needs columns for date, odometer, litres and total.');
+      if (!(k in at)) throw new Error('e_cols');
     const yes = v => /^(1|yes|ja|true|x|full|voll)$/i.test(v || '');
     let dropped = 0; const fills = [];
     for (const l of lines.slice(1)) {
@@ -225,7 +225,7 @@ const Core = (() => {
     const t = text.trim();
     if (t[0] === '{') {
       const d = JSON.parse(t);
-      if (d.app !== 'fueloptimizer') throw new Error('This is not a FuelOptimizer backup.');
+      if (d.app !== 'fueloptimizer') throw new Error('e_other');
       return { cars: d.cars, fills: d.fills, places: d.places || [], settings: d.settings, dropped: 0, backup: true };
     }
     if (/^[A-Za-z0-9+/=\s]+$/.test(t)) return readMtbkp(t);
